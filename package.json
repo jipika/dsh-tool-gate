@@ -1,0 +1,24 @@
+{
+  "name": "dsh-tool-gate",
+  "version": "0.1.0",
+  "description": "Per-session tool-surface gate: hides card/comfyui/desktop/browser tool groups unless their condition holds or the model opens them with tool_gate.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "tools",
+    "context-budget"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
