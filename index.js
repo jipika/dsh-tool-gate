@@ -35,7 +35,7 @@ import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from '
 import { homedir } from 'node:os'
 import { join } from 'node:path'
 
-export const name = 'dsh-tool-gate'
+export const name = '@jipika/dsh-tool-gate'
 /** 没有这条声明，apply 里访问 ctx.tools 会直接抛 "cannot get property \"tools\" without inject" */
 export const inject = ['tools']
 

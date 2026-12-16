@@ -1,5 +1,5 @@
 {
-  "name": "dsh-tool-gate",
+  "name": "@jipika/dsh-tool-gate",
   "version": "0.1.0",
   "description": "Per-session tool-surface gate: hides card/comfyui/desktop/browser tool groups unless their condition holds or the model opens them with tool_gate.",
   "license": "MIT",
@@ -20,5 +20,15 @@
     "bundle": {
       "patch": "./cordis.patch.yml"
     }
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jipika/dsh-tool-gate.git"
+  },
+  "homepage": "https://github.com/jipika/dsh-tool-gate#readme",
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "LICENSE"
+  ]
 }
