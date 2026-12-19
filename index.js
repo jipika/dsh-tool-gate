@@ -192,11 +192,20 @@ function presetOf(ctx, agent) {
   }
 }
 
-/** 全局工具名快照（restrict 只接受已知全局名，未知名会抛错） */
+/** 全局工具名快照（restrict 只接受已知全局名，未知名会抛错）
+ * DSH 0.3.0 的 tools 服务已移除 `schemas()`，改为 `getAll()`；保留旧回退兼容。 */
 function knownToolNames(ctx) {
   try {
-    const schemas = ctx.tools.schemas()
-    return new Set((schemas ?? []).map((s) => s.name))
+    const tools = ctx.tools
+    let list
+    if (typeof tools?.getAll === 'function') list = tools.getAll()
+    else if (typeof tools?.schemas === 'function') list = tools.schemas()
+    else throw new Error('tools service exposes neither getAll() nor schemas()')
+    const out = new Set()
+    for (const item of list ?? []) {
+      if (typeof item?.name === 'string' && item.name.length > 0) out.add(item.name)
+    }
+    return out
   } catch (error) {
     diag('error', { phase: 'schemas', message: String(error), stack: error?.stack })
     return new Set()
@@ -218,7 +227,7 @@ export function apply(ctx, config = {}) {
 
   diag('boot', {
     phase: 'apply',
-    hasTools: typeof ctx.tools?.schemas === 'function',
+    hasTools: typeof ctx.tools?.getAll === 'function' || typeof ctx.tools?.schemas === 'function',
     hasEffect: typeof ctx.effect === 'function',
     hasOn: typeof ctx.on === 'function',
   })

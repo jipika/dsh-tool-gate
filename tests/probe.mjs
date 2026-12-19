@@ -29,7 +29,7 @@ function makeCtx(toolNames, preset) {
       }
       return undefined
     },
-    tools: { schemas: () => toolNames.map((name) => ({ name })) },
+    tools: { getAll: () => toolNames.map((name) => ({ name })) },
     logger: { warn: (...args) => warns.push(args.join(' ')) },
     effect(cb) { const d = cb(); return typeof d === 'function' ? d : () => {} },
   }
@@ -206,7 +206,7 @@ const ALL = [
   const ctx = {
     on(event, fn) { handlers[event] = fn },
     get(name) { return name === 'agentPresets' ? { composedPreset: () => preset } : undefined },
-    tools: { schemas: () => ALL.map((name) => ({ name })) },
+    tools: { getAll: () => ALL.map((name) => ({ name })) },
     logger: { warn() {} },
     effect(cb) { const d = cb(); return typeof d === 'function' ? d : () => {} },
   }
